@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Linderhof Lahore School System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#C51F24', // Crimson matching the tulip in the logo
+                        brandGrey: '#707275', // Sleek grey matching the shield
+                        brandDark: '#1E293B', // Professional dark slate
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Block for Motion Effects and Advanced Interactions -->
+    <style>
+        /* Smooth Custom Ken Burns Zoom Animation for Hero Image */
+        @keyframes kenburns {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.12) translate(-1%, -0.5%);
+            }
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+        }
+        .animate-kenburns {
+            animation: kenburns 24s ease-in-out infinite;
+        }
+
+        /* Clean transition styles for the dynamic gallery expansion */
+        .gallery-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Top Info Bar -->
+    <div class="bg-brandDark text-white py-2 px-4 text-xs md:text-sm flex flex-wrap justify-between items-center border-b border-brandRed">
+        <div class="flex items-center space-x-4">
+            <span><i class="fa-solid fa-phone text-brandRed mr-1"></i> +92 42 37804880</span>
+            <span class="hidden sm:inline"><i class="fa-solid fa-envelope text-brandRed mr-1"></i> mb.linderhof@gmail.com</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span><i class="fa-solid fa-clock text-brandRed mr-1"></i> Mon - Sat: 7:00 AM - 3:00 PM</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo Section -->
+            <a href="#home" class="flex items-center space-x-3">
+                <img src="logo.jpg" alt="The Linderhof Lahore School System Logo" class="h-14 w-auto object-contain fallback-logo" onerror="this.src='https://via.placeholder.com/60?text=Linderhof'">
+                <div>
+                    <h1 class="text-brandDark font-extrabold text-sm md:text-lg leading-tight tracking-wide">THE LINDERHOF</h1>
+                    <p class="text-xs text-brandGrey font-semibold uppercase tracking-widest">Lahore School System</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex space-x-6 font-semibold text-gray-700">
+                <a href="#home" class="hover:text-brandRed transition">Home</a>
+                <a href="#about" class="hover:text-brandRed transition">About Us</a>
+                <a href="#academics" class="hover:text-brandRed transition">Academics</a>
+                <a href="#gallery" class="hover:text-brandRed transition">Gallery</a>
+                <a href="#admissions" class="hover:text-brandRed transition">Admissions</a>
+                <a href="#contact" class="hover:text-brandRed transition">Contact</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden lg:block">
+                <a href="#admissions" class="bg-brandRed text-white px-5 py-2.5 rounded-full font-bold shadow-lg hover:bg-red-700 transition transform hover:-translate-y-0.5">Apply Online</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-btn" class="lg:hidden text-brandDark focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200">
+            <nav class="flex flex-col p-4 space-y-3 font-semibold text-gray-700">
+                <a href="#home" class="mobile-link hover:text-brandRed">Home</a>
+                <a href="#about" class="mobile-link hover:text-brandRed">About Us</a>
+                <a href="#academics" class="mobile-link hover:text-brandRed">Academics</a>
+                <a href="#gallery" class="mobile-link hover:text-brandRed">Gallery</a>
+                <a href="#admissions" class="mobile-link hover:text-brandRed">Admissions</a>
+                <a href="#contact" class="mobile-link hover:text-brandRed">Contact</a>
+                <a href="#admissions" class="mobile-link bg-brandRed text-white text-center py-2 rounded-md">Apply Online</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Featuring lively zoom/pan motion effect) -->
+    <section id="home" class="relative min-h-[550px] flex items-center justify-center bg-black overflow-hidden">
+        <!-- Background Image with Motion Overlay -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-45 animate-kenburns" style="background-image: url('hero.jpg');"></div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brandDark via-transparent to-black opacity-80"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white py-20">
+            <span class="inline-block bg-brandRed text-white text-xs md:text-sm font-bold tracking-widest px-4 py-1.5 rounded-full uppercase mb-4 shadow">Love For Humanity</span>
+            <h1 class="text-3xl md:text-6xl font-black mb-4 tracking-tight drop-shadow-md">Nurturing Leaders, Inspiring Minds</h1>
+            <p class="text-md md:text-xl text-gray-200 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+                Welcome to The Linderhof Lahore School System. We focus on academic excellence, strong values, and conceptual clarity to build a brighter future for your child.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#admissions" class="w-full sm:w-auto bg-brandRed text-white px-8 py-3.5 rounded-full font-bold shadow-xl hover:bg-red-700 transition duration-300">Start Admission Process</a>
+                <a href="#about" class="w-full sm:w-auto border-2 border-white text-white px-8 py-3.5 rounded-full font-bold hover:bg-white hover:text-brandDark transition duration-300">Discover Our Legacy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Stats Quick Ribbon -->
+    <section class="bg-brandGrey text-white py-8 shadow-inner">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">36+</h3>
+                <p class="text-xs md:text-sm text-gray-200 uppercase tracking-wider mt-1">Years of Legacy</p>
+            </div>
+            <div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">100%</h3>
+                <p class="text-xs md:text-sm text-gray-200 uppercase tracking-wider mt-1">Matric Board Success</p>
+            </div>
+            <div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">15:1</h3>
+                <p class="text-xs md:text-sm text-gray-200 uppercase tracking-wider mt-1">Student-Teacher Ratio</p>
+            </div>
+            <div>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Co-Ed</h3>
+                <p class="text-xs md:text-sm text-gray-200 uppercase tracking-wider mt-1">Playgroup to Matric</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Our Foundation</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-brandDark">Over Three Decades of Academic Excellence</h3>
+            <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div>
+                <h4 class="text-2xl font-bold text-brandDark mb-4">Our Rich History</h4>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    The Linderhof Lahore School System is a remarkable institution that has stood the test of time with 36 years of prestigious history, since its establishment on 4th January 1989 by <strong>Mrs. Sobia Haroon</strong>, the founder. 
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    With its strong foundation and commitment to excellence, it's clear that Linderhof is a beacon of quality education in Lahore. The school's dedication to reaching new heights of excellence while maintaining its unique identity is truly commendable.
+                </p>
+                <div class="p-4 bg-red-50 border-l-4 border-brandRed rounded-r-lg">
+                    <p class="italic text-brandDark font-semibold">"Love for Humanity is our motto, guiding every child to become empathetic, smart, and valuable citizens."</p>
+                </div>
+            </div>
+            <!-- Vision & Mission Column -->
+            <div class="space-y-6">
+                <!-- Vision Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="p-3 bg-red-100 text-brandRed rounded-xl"><i class="fa-solid fa-eye text-xl"></i></span>
+                        <h4 class="text-xl font-bold text-brandDark">Our Vision</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">To build a strong generation of students who are confident, disciplined, and capable—ready for higher studies, careers, and life challenges—while staying grounded in values and respect.</p>
+                </div>
+                <!-- Mission Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="p-3 bg-red-100 text-brandRed rounded-xl"><i class="fa-solid fa-bullseye text-xl"></i></span>
+                        <h4 class="text-xl font-bold text-brandDark">Our Mission</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">To provide quality education from Playgroup to Matric in a safe and supportive environment, with a focus on conceptual learning, discipline, character building, and strong parent–teacher collaboration.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals & Core Values -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100">
+                <h4 class="text-2xl font-bold text-brandDark mb-6 flex items-center"><i class="fa-solid fa-star text-brandRed mr-2"></i> Our Strategic Goals</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-brandRed mt-1 mr-3"></i> <span class="text-gray-600 text-sm">Strong academic foundation at every level.</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-brandRed mt-1 mr-3"></i> <span class="text-gray-600 text-sm">Conceptual understanding and critical thinking over rote memorization.</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-brandRed mt-1 mr-3"></i> <span class="text-gray-600 text-sm">Student confidence, communication, and basic life manners.</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-brandRed mt-1 mr-3"></i> <span class="text-gray-600 text-sm">Discipline, personal responsibility, and early leadership qualities.</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-brandRed mt-1 mr-3"></i> <span class="text-gray-600 text-sm">A supportive school culture where every single child feels valued.</span></li>
+                </ul>
+            </div>
+            <div class="bg-brandDark text-white p-8 rounded-2xl shadow-lg flex flex-col justify-between">
+                <div>
+                    <h4 class="text-2xl font-bold mb-4">Core Values</h4>
+                    <p class="text-gray-300 text-sm mb-6">These core principles guide our daily interactions, administrative decisions, and academic standards.</p>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-slate-700/50 p-4 rounded-xl border border-slate-600">
+                        <i class="fa-solid fa-scale-balanced text-brandRed text-2xl mb-2"></i>
+                        <h5 class="font-bold text-xs uppercase tracking-wide">Integrity</h5>
+                    </div>
+                    <div class="bg-slate-700/50 p-4 rounded-xl border border-slate-600">
+                        <i class="fa-solid fa-shield text-brandRed text-2xl mb-2"></i>
+                        <h5 class="font-bold text-xs uppercase tracking-wide">Discipline</h5>
+                    </div>
+                    <div class="bg-slate-700/50 p-4 rounded-xl border border-slate-600">
+                        <i class="fa-solid fa-graduation-cap text-brandRed text-2xl mb-2"></i>
+                        <h5 class="font-bold text-xs uppercase tracking-wide">Excellence</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Life & Staff Section -->
+    <section class="bg-slate-100 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Life at Linderhof</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brandDark">Beyond the Classroom</h3>
+                <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+            </div>
+
+            <!-- Student Life Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="725904586_1521918969725189_2965967737317746546_n.jpg" alt="Arts & Self-Expression" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-brandDark mb-2 group-hover:text-brandRed transition">Arts & Self-Expression</h4>
+                        <p class="text-gray-600 text-sm">We encourage students to tap into their creative potential through regular fine art sessions, drama, and school presentations.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://i.postimg.cc/YCMB8fB0/696367952-1491158602801226-8068440131338320573-n.jpg" alt="Practical STEM Activities" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-brandDark mb-2 group-hover:text-brandRed transition">Practical STEM Activities</h4>
+                        <p class="text-gray-600 text-sm">Fostering critical problem-solving skills with customized science models and primary computational learning tasks.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://i.postimg.cc/65xk5Lqs/573558639-1334554268461661-8695549840991268893-n.jpg" alt="Physical Fitness & Sports" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-brandDark mb-2 group-hover:text-brandRed transition">Physical Fitness & Sports</h4>
+                        <p class="text-gray-600 text-sm">Our outdoor sports assemblies, athletics, and active breaktimes help build teamwork and physically fit bodies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Grid -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h3 class="text-2xl md:text-3xl font-bold text-brandDark">Meet Our Leadership Team</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Founder & Director Card -->
+            <div class="bg-white p-6 rounded-2xl text-center shadow-md">
+                <div class="w-28 h-28 rounded-full mx-auto mb-4 overflow-hidden border-2 border-brandRed/30 shadow-sm">
+                    <img src="1708343280642.jpg" alt="Mrs. Sobia Haroon" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80'">
+                </div>
+                <h4 class="text-lg font-bold text-brandDark">Mrs. Sobia Haroon</h4>
+                <p class="text-xs text-brandRed font-semibold uppercase tracking-wider mb-2">Founder & Director</p>
+                <p class="text-gray-500 text-xs">Pioneering standard school facilities and student-centric academic roadmaps since 1989.</p>
+            </div>
+            
+            <!-- Principal Card -->
+            <div class="bg-white p-6 rounded-2xl text-center shadow-md">
+                <div class="w-28 h-28 rounded-full mx-auto mb-4 overflow-hidden border-2 border-brandRed/30 shadow-sm">
+                    <img src="31646726350-2.jpg" alt="Dr. Amna Khan" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80'">
+                </div>
+                <h4 class="text-lg font-bold text-brandDark">Dr. Amna Khan</h4>
+                <p class="text-xs text-brandRed font-semibold uppercase tracking-wider mb-2">Principal</p>
+                <p class="text-gray-500 text-xs">Specialized in conceptual learning methodologies with over 15 years of leadership.</p>
+            </div>
+            
+            <!-- Vice Principal Card -->
+            <div class="bg-white p-6 rounded-2xl text-center shadow-md">
+                <div class="w-28 h-28 rounded-full mx-auto mb-4 overflow-hidden border-2 border-brandRed/30 shadow-sm">
+                    <img src="images.jpg" alt="Mr. Tariq Mahmood" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80'">
+                </div>
+                <h4 class="text-lg font-bold text-brandDark">Mr. Tariq Mahmood</h4>
+                <p class="text-xs text-brandRed font-semibold uppercase tracking-wider mb-2">Vice Principal</p>
+                <p class="text-gray-500 text-xs">Oversees student affairs, parent-teacher relations, and daily administrative systems.</p>
+            </div>
+        </div>
+
+    <!-- Academics Section -->
+    <section id="academics" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Academics</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-brandDark">Our Learning Framework</h3>
+            <p class="text-gray-500 text-sm mt-3">Providing pathways of growth customized for every developmental milestone.</p>
+            <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+        </div>
+
+        <!-- Academic Levels Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandRed">
+                <span class="text-brandRed text-3xl mb-4 block"><i class="fa-solid fa-face-smile"></i></span>
+                <h4 class="text-lg font-bold text-brandDark mb-2">Nursery & KG</h4>
+                <p class="text-gray-600 text-xs leading-relaxed">Play-based early learning focusing on motor skills development, basic alphabets, speech clarity, and sensory expression.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandGrey">
+                <span class="text-brandGrey text-3xl mb-4 block"><i class="fa-solid fa-book-open"></i></span>
+                <h4 class="text-lg font-bold text-brandDark mb-2">Primary School</h4>
+                <p class="text-gray-600 text-xs leading-relaxed">Grades 1 to 5 focusing on strong numeracy, fundamental science, social values, and solid bilingual language arts skills.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandDark">
+                <span class="text-brandDark text-3xl mb-4 block"><i class="fa-solid fa-flask"></i></span>
+                <h4 class="text-lg font-bold text-brandDark mb-2">Middle School</h4>
+                <p class="text-gray-600 text-xs leading-relaxed">Grades 6 to 8 introduces specialized sciences, higher-level algebra, pre-technical skills, and leadership tasks.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-brandRed">
+                <span class="text-brandRed text-3xl mb-4 block"><i class="fa-solid fa-award"></i></span>
+                <h4 class="text-lg font-bold text-brandDark mb-2">High School / Matric</h4>
+                <p class="text-gray-600 text-xs leading-relaxed">Grades 9 to 10. Direct preparation for Board exams with exceptional test-taking strategies and complete conceptual clarity.</p>
+            </div>
+        </div>
+
+        <!-- Board Affiliation Card -->
+        <div class="bg-brandDark text-white p-8 rounded-3xl shadow-lg grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="text-brandRed font-bold text-xs uppercase tracking-widest block mb-1">Our Integrated Curriculum</span>
+                <h4 class="text-2xl md:text-3xl font-extrabold mb-4">Blending Punjab Board with Cambridge Methodology</h4>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Our academic structure combines the rigorous and structured syllabus guidelines of the <strong>Punjab Board</strong> with dynamic, concept-oriented training methodologies inspired by the <strong>Cambridge Board style</strong>.
+                </p>
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    This ensures our students achieve peak positions in local exams while building critical analytical frameworks required for international education models.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-slate-700/50 p-5 rounded-2xl border border-slate-600">
+                    <h5 class="text-brandRed font-extrabold text-lg mb-1">Punjab Board</h5>
+                    <p class="text-xs text-gray-300">Complete alignment with provincial textbooks for solid matric preparation.</p>
+                </div>
+                <div class="bg-slate-700/50 p-5 rounded-2xl border border-slate-600">
+                    <h5 class="text-brandRed font-extrabold text-lg mb-1">Cambridge Style</h5>
+                    <p class="text-xs text-gray-300">Analytical worksheets, group presentations, and smart evaluation methodologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Interactive Gallery Section -->
+    <section id="gallery" class="py-20 px-6 max-w-7xl mx-auto scroll-mt-16">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Visual Tour</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-brandDark">Campus Photo Gallery</h3>
+            <p class="text-gray-500 text-sm mt-3">Moments of celebration, learning development, and student milestones captured at Linderhof.</p>
+            <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+        </div>
+
+        <!-- 20-Image Grid (8 Visible initially, 12 Hidden) -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Group 1: 8 Images Visible by Default -->
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('1.jpg')">
+                <img src="1.jpg" alt="Linderhof Library Study" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('2.jpg')">
+                <img src="2.jpg" alt="Primary Classroom Learning" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('3.jpg')">
+                <img src="3.jpg" alt="Teacher Board Presentations" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('4.jpg')">
+                <img src="4.jpg" alt="Students in Computer Lab" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('5.jpg')">
+                <img src="5.jpg" alt="Main School Corridors" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('6.jpg')">
+                <img src="6.jpg" alt="Interactive Classroom QA" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('9.jpg')">
+                <img src="9.jpg" alt="Reading Corner & Books" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('8.jpg')">
+                <img src="8.jpg" alt="Individual Academic Studies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <!-- Group 2: 12 Hidden Images (Revealed when "See More" is clicked) -->
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('7.jpg')">
+                <img src="7.jpg" alt="Matric Graduation Cap Ceremony" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('10.jpg')">
+                <img src="10.jpg" alt="Classroom Blackboard Lectures" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('11.jpg')">
+                <img src="11.jpg" alt="Preschool Activities Corner" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('12.jpg')">
+                <img src="12.jpg" alt="Outdoor Playtimes" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('13.jpg')">
+                <img src="13.jpg" alt="Linderhof Reference Library Stacks" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('14.jpg')">
+                <img src="14.jpg" alt="Chemistry Laboratory Practicals" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('15.jpg')">
+                <img src="15.jpg" alt="Standard Primary Desks" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('16.jpg')">
+                <img src="16.jpg" alt="Parent Mentorship Meetings" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('17.jpg')">
+                <img src="17.jpg" alt="Team Building Projects" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('18.jpg')">
+                <img src="18.jpg" alt="Tablet Computational Tasks" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('19.jpg')">
+                <img src="19.jpg" alt="Problem Solving Equations" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+            <div class="gallery-item hidden-gallery hidden group relative overflow-hidden rounded-2xl shadow-md bg-gray-200 cursor-pointer aspect-[4/3]" onclick="openLightbox('20.jpg')">
+                <img src="20.jpg" alt="Lahore Campus Building Architecture" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-brandDark/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Expand View</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- See More Button Wrapper -->
+        <div class="text-center mt-12">
+            <button id="toggle-gallery-btn" class="inline-flex items-center space-x-2 bg-brandRed text-white px-8 py-3.5 rounded-full font-bold shadow-lg hover:bg-red-700 transition duration-300">
+                <span id="btn-text">See More</span>
+                <i id="btn-icon" class="fa-solid fa-chevron-down text-sm"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions" class="bg-slate-100 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Enrollment</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brandDark">Simple & Parent-Friendly Admissions</h3>
+                <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+            </div>
+
+            <!-- Guidelines Steps -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
+                <div class="lg:col-span-2 bg-white p-8 rounded-3xl shadow-md border border-gray-150">
+                    <h4 class="text-2xl font-bold text-brandDark mb-6">How to Apply</h4>
+                    <div class="space-y-6 relative border-l-2 border-dashed border-red-200 pl-6 ml-2">
+                        <div class="relative">
+                            <span class="absolute -left-[35px] top-0.5 bg-brandRed text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                            <h5 class="font-bold text-brandDark">School Visit</h5>
+                            <p class="text-gray-600 text-sm mt-1">Parents are encouraged to visit our campus to check our positive environment, clean classrooms, and campus security.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[35px] top-0.5 bg-brandRed text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                            <h5 class="font-bold text-brandDark">Admission Inquiry</h5>
+                            <p class="text-gray-600 text-sm mt-1">Acquire specific fee guides, grade recommendations, and admissions informational booklet from our main reception desk.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[35px] top-0.5 bg-brandRed text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                            <h5 class="font-bold text-brandDark">Form Submission</h5>
+                            <p class="text-gray-600 text-sm mt-1">Fill out the detailed physical or online inquiry registration form with supporting credentials.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[35px] top-0.5 bg-brandRed text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">4</span>
+                            <h5 class="font-bold text-brandDark">Interview / Assessment</h5>
+                            <p class="text-gray-600 text-sm mt-1">Depending on the class level, a brief behavioral interview or cognitive assessment will be conducted.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[35px] top-0.5 bg-brandRed text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">5</span>
+                            <h5 class="font-bold text-brandDark">Admission Confirmation</h5>
+                            <p class="text-gray-600 text-sm mt-1">Successful parents will be called immediately with directives to deposit necessary fees and finalize the admission folder.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eligibility & Documents Side Columns -->
+                <div class="space-y-6">
+                    <div class="bg-brandDark text-white p-6 rounded-3xl shadow-md">
+                        <h4 class="text-lg font-bold mb-3 flex items-center"><i class="fa-solid fa-circle-exclamation text-brandRed mr-2"></i> Eligibility Criteria</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed mb-3">Age limit benchmarks apply according to your desired grade.</p>
+                        <p class="text-xs text-gray-300 leading-relaxed">For intermediate/high school transfer students, an official school leaving certificate and report cards are required.</p>
+                        <p class="text-xs text-brandRed font-semibold mt-3 italic">"Assessments are diagnostic—designed strictly to evaluate baseline learning, not to alienate students."</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-150">
+                        <h4 class="text-lg font-bold text-brandDark mb-4 flex items-center"><i class="fa-solid fa-file-shield text-brandRed mr-2"></i> Required Documents</h4>
+                        <ul class="space-y-2 text-xs text-gray-600">
+                            <li class="flex items-center"><i class="fa-regular fa-square-check text-green-500 mr-2 text-base"></i> Attested copy of NADRA B-Form / Birth Cert.</li>
+                            <li class="flex items-center"><i class="fa-regular fa-square-check text-green-500 mr-2 text-base"></i> CNIC copy of Father/Guardian.</li>
+                            <li class="flex items-center"><i class="fa-regular fa-square-check text-green-500 mr-2 text-base"></i> Previous School Leaving Certificate (SLC).</li>
+                            <li class="flex items-center"><i class="fa-regular fa-square-check text-green-500 mr-2 text-base"></i> 4 passport-sized blue background photographs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Inquiry Form UI -->
+            <div class="bg-white p-8 rounded-3xl shadow-md max-w-4xl mx-auto border border-gray-150">
+                <h4 class="text-2xl font-bold text-brandDark mb-2 text-center">Online Admission Enquiry</h4>
+                <p class="text-xs text-gray-500 text-center mb-6">Send us details and our admission officer will call you back within 24 hours.</p>
+                <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Student Full Name *</label>
+                        <input type="text" placeholder="e.g. Muhammad Ahmad" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandRed text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Father / Guardian Name *</label>
+                        <input type="text" placeholder="e.g. Haroon Ali" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandRed text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Active Contact / WhatsApp Number *</label>
+                        <input type="tel" placeholder="e.g. 03001234567" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandRed text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Select Target Grade *</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandRed text-sm" required>
+                            <option value="">-- Choose Grade --</option>
+                            <option>Nursery & Kindergarten</option>
+                            <option>Primary School (Grades 1-5)</option>
+                            <option>Middle School (Grades 6-8)</option>
+                            <option>High School / Matric (Grades 9-10)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">Additional Comments / Parent Message</label>
+                        <textarea rows="3" placeholder="Tell us about your child's educational background..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brandRed text-sm"></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" class="bg-brandRed text-white px-10 py-3 rounded-full font-bold shadow-lg hover:bg-red-700 transition duration-300">Submit Admission Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Testimonials</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-brandDark">What Parents Say About Us</h3>
+            <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
+                <p class="text-gray-600 text-sm italic">"The conceptual clarity and self-discipline my son developed here are unmatched. The teachers don’t just focus on rote-learning, they make sure kids understand the lessons deeply."</p>
+                <div class="mt-6 flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-brandRed rounded-full flex items-center justify-center text-white font-bold text-sm">MB</div>
+                    <div>
+                        <h5 class="font-bold text-brandDark text-sm">Muhammad Bilal</h5>
+                        <p class="text-gray-400 text-xs">Parent of Grade 7 Student</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
+                <p class="text-gray-600 text-sm italic">"Mrs. Sobia Haroon has built an absolute gem of an institution. Both my daughters are studying here and they are highly confident, active, and very secure."</p>
+                <div class="mt-6 flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-brandGrey rounded-full flex items-center justify-center text-white font-bold text-sm">SN</div>
+                    <div>
+                        <h5 class="font-bold text-brandDark text-sm">Saira Naeem</h5>
+                        <p class="text-gray-400 text-xs">Parent of Matric Student</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
+                <p class="text-gray-600 text-sm italic">"The balance between academic training and ethical moral values is excellent. I highly recommend Linderhof Lahore to any parent looking for structured growth."</p>
+                <div class="mt-6 flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-brandDark rounded-full flex items-center justify-center text-white font-bold text-sm">ZA</div>
+                    <div>
+                        <h5 class="font-bold text-brandDark text-sm">Zahid Ahmed</h5>
+                        <p class="text-gray-400 text-xs">Parent of KG & Grade 3 Students</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="bg-brandDark text-white py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-brandRed font-extrabold tracking-widest uppercase mb-2">Get In Touch</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">Contact Our Admissions Office</h3>
+                <div class="w-16 h-1 bg-brandRed mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Details -->
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-xl font-bold mb-4">Official Campus Information</h4>
+                        <p class="text-gray-300 text-sm">Feel free to visit, write, or call our direct numbers for details on enrollments and fees.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="text-brandRed text-xl mr-4"><i class="fa-solid fa-map-location-dot"></i></span>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Our Location</h5>
+                                <p class="text-gray-400 text-xs mt-1">14 College Block, Allama Iqbal Town, Wahdat Road, Lahore, Punjab, Pakistan, 54000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <span class="text-brandRed text-xl mr-4"><i class="fa-solid fa-phone-volume"></i></span>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Phone & WhatsApp Support</h5>
+                                <p class="text-gray-400 text-xs mt-1">+92 42 37804880</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <span class="text-brandRed text-xl mr-4"><i class="fa-solid fa-envelope-open-text"></i></span>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Admissions Email</h5>
+                                <p class="text-gray-400 text-xs mt-1">mb.linderhof@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <span class="text-brandRed text-xl mr-4"><i class="fa-solid fa-door-open"></i></span>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Working Hours</h5>
+                                <p class="text-gray-400 text-xs mt-1">Monday to Saturday: 7:00 AM – 3:00 PM (Closed on Sunday)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Buttons / External Links -->
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="https://www.bing.com/maps/search?v=2&pc=FACEBK&mid=8100&mkt=en-US&fbclid=IaY2xjawTAMNpleHRuA2FlbQIxMABicmlkETFnQ3pzNG1UcFA2NXFKd3lqc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHuPPRnJZZVa3o4nAuHDLA0vduG4LsUbZrXEwGTfZCvuPnrkMT4T3oVqLx83K_aem_2u-zf9za6Efv7FvFCOs0TA&FORM=FBKPL1&q=14+College+Block+Allama+Iqbal+Town+Wahdat+Road+Lahore%0A%0A%0A%2C+Lahore%2C+Pakistan%2C+54000+&cp=31.530763%7E74.358486&lvl=11.9&style=r" target="_blank" class="bg-brandRed hover:bg-red-700 text-white px-6 py-2.5 rounded-full text-xs font-bold transition flex items-center">
+                            <i class="fa-solid fa-map-pin mr-2"></i> Get Directions on Map
+                        </a>
+                        <a href="https://www.facebook.com/TheLinderhofSchool" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full text-xs font-bold transition flex items-center">
+                            <i class="fa-brands fa-facebook mr-2"></i> Facebook Official Page
+                        </a>
+                        <a href="https://www.instagram.com/tllss_official/" target="_blank" class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2.5 rounded-full text-xs font-bold transition flex items-center">
+                            <i class="fa-brands fa-instagram mr-2"></i> Instagram Official Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Simple Contact Query Form -->
+                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                    <h4 class="text-xl font-bold mb-4 text-white">Send Direct Message</h4>
+                    <form action="#" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandRed">
+                        <input type="email" placeholder="Your Email Address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandRed">
+                        <textarea placeholder="Write message..." rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandRed"></textarea>
+                        <button type="submit" class="bg-brandRed text-white w-full py-3 rounded-xl font-bold shadow-lg hover:bg-red-700 transition">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-gray-500 py-8 px-6 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div>
+                <p>&copy; 2026 The Linderhof Lahore School System. All Rights Reserved.</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#about" class="hover:text-brandRed transition">About Us</a>
+                <span>&middot;</span>
+                <a href="#admissions" class="hover:text-brandRed transition">Admissions</a>
+                <span>&middot;</span>
+                <a href="#contact" class="hover:text-brandRed transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Custom Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300 opacity-0" onclick="closeLightbox()">
+        <!-- Close Button -->
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-brandRed transition focus:outline-none" onclick="closeLightbox()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Lightbox Main Image -->
+        <img id="lightbox-img" src="" alt="Enlarged gallery view" class="max-w-full max-h-[85vh] rounded-lg shadow-2xl object-contain transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- JavaScript Controllers for Navigation, Gallery, and Lightbox -->
+    <script>
+        // Mobile Navigation Toggle Controller
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Dynamic Gallery Expansion Controller
+        const toggleBtn = document.getElementById('toggle-gallery-btn');
+        const hiddenImages = document.querySelectorAll('.hidden-gallery');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        let isExpanded = false;
+
+        toggleBtn.addEventListener('click', () => {
+            if (!isExpanded) {
+                // Expand gallery view
+                hiddenImages.forEach((img, index) => {
+                    img.classList.remove('hidden');
+                    // Stagger entrance styling for fluid loading
+                    setTimeout(() => {
+                        img.style.opacity = '1';
+                        img.style.transform = 'translateY(0)';
+                    }, index * 40);
+                });
+                btnText.textContent = "See Less";
+                btnIcon.classList.remove('fa-chevron-down');
+                btnIcon.classList.add('fa-chevron-up');
+                isExpanded = true;
+            } else {
+                // Collapse gallery view
+                hiddenImages.forEach(img => {
+                    img.classList.add('hidden');
+                });
+                btnText.textContent = "See More";
+                btnIcon.classList.remove('fa-chevron-up');
+                btnIcon.classList.add('fa-chevron-down');
+                isExpanded = false;
+
+                // Smoothly focus user context back to top of gallery section
+                document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Lightbox Interactive Overlay Controller
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(imgSrc) {
+            lightboxImg.src = imgSrc;
+            lightbox.classList.remove('hidden');
+            // Allow layout repaint for standard browser engine execution before animation triggers
+            setTimeout(() => {
+                lightbox.classList.add('opacity-100');
+                lightboxImg.classList.remove('scale-95');
+                lightboxImg.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('opacity-100');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightboxImg.src = "";
+            }, 300);
+        }
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+</body>
+</html>
